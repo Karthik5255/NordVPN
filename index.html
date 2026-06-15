@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NordShield VPN — Browse Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1A2E;
+    --navy-mid: #132542;
+    --teal: #00C7A8;
+    --teal-dark: #00A389;
+    --teal-light: #DFFAF5;
+    --cream: #F7F5F0;
+    --text-main: #0B1A2E;
+    --text-muted: #5A6A80;
+    --white: #fff;
+    --border: rgba(11,26,46,0.1);
+  }
+  body { font-family: 'Inter', sans-serif; color: var(--text-main); background: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--navy); text-decoration: none; }
+  .logo-icon { width: 32px; height: 32px; background: var(--navy); border-radius: 8px; display: grid; place-items: center; }
+  .logo-icon svg { width: 18px; height: 18px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: .9rem; color: var(--text-muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { background: var(--navy); color: var(--white); padding: .5rem 1.25rem; border-radius: 8px; font-size: .9rem; font-weight: 600; text-decoration: none; transition: background .2s; }
+  .nav-cta:hover { background: var(--teal-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 92vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 5vw 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,199,168,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,199,168,0.12);
+    border: 1px solid rgba(0,199,168,0.3);
+    color: var(--teal);
+    font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+    padding: .35rem 1rem; border-radius: 99px;
+    margin-bottom: 1.75rem;
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(2.6rem, 6vw, 5rem);
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 760px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,.65);
+    max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3.5rem; }
+  .btn-primary {
+    background: var(--teal); color: var(--navy);
+    font-weight: 700; font-size: 1rem;
+    padding: .85rem 2rem; border-radius: 10px;
+    text-decoration: none; transition: background .2s, transform .15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #00debb; transform: translateY(-1px); }
+  .btn-secondary {
+    background: rgba(255,255,255,.08); color: var(--white);
+    border: 1px solid rgba(255,255,255,.2);
+    font-weight: 600; font-size: 1rem;
+    padding: .85rem 2rem; border-radius: 10px;
+    text-decoration: none; transition: background .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,.14); }
+  .hero-trust {
+    display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;
+    font-size: .82rem; color: rgba(255,255,255,.45);
+  }
+  .hero-trust span { display: flex; align-items: center; gap: 6px; }
+  .hero-trust svg { color: var(--teal); }
+
+  /* GLOBE VIZ */
+  .globe-wrap {
+    background: var(--navy);
+    padding: 0 5vw 5rem;
+    display: flex; justify-content: center;
+  }
+  .globe-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(0,199,168,.15);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 900px; width: 100%;
+    text-align: center;
+  }
+  .globe-card h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.8rem; color: var(--white); margin-bottom: .5rem; }
+  .globe-card p { color: rgba(255,255,255,.5); font-size: .95rem; margin-bottom: 2rem; }
+  .stats-row { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.8rem; color: var(--teal); line-height: 1; }
+  .stat-label { font-size: .8rem; color: rgba(255,255,255,.4); margin-top: .25rem; text-transform: uppercase; letter-spacing: .08em; }
+  .globe-svg { width: 100%; max-width: 640px; height: auto; margin: 2rem auto 0; display: block; }
+
+  /* FEATURES */
+  .features { padding: 6rem 5vw; background: var(--cream); }
+  .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: .75rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--navy); margin-bottom: 1rem; }
+  .section-sub { color: var(--text-muted); font-size: 1rem; line-height: 1.7; max-width: 500px; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .feat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 2rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .feat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,26,46,.08); }
+  .feat-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: grid; place-items: center; margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+  .feat-icon.teal { background: var(--teal-light); }
+  .feat-icon.navy { background: rgba(11,26,46,.06); }
+  .feat-card h3 { font-weight: 700; font-size: 1.1rem; color: var(--navy); margin-bottom: .5rem; }
+  .feat-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ALTERNATING */
+  .alt-section { padding: 6rem 5vw; }
+  .alt-section:nth-child(even) { background: var(--cream); }
+  .alt-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center; max-width: 1080px; margin: 0 auto;
+  }
+  .alt-row.reverse { direction: rtl; }
+  .alt-row.reverse > * { direction: ltr; }
+  .alt-text .section-label { display: block; }
+  .alt-text h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--navy); margin: .5rem 0 1rem; line-height: 1.2; }
+  .alt-text p { color: var(--text-muted); font-size: .95rem; line-height: 1.75; margin-bottom: 1.5rem; }
+  .alt-text a { display: inline-flex; align-items: center; gap: 6px; color: var(--teal-dark); font-weight: 600; font-size: .9rem; text-decoration: none; }
+  .alt-text a:hover { text-decoration: underline; }
+  .alt-visual {
+    border-radius: 24px; overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+  .alt-visual.v1 { background: linear-gradient(135deg, #dffaf5 0%, #b2f0e5 100%); }
+  .alt-visual.v2 { background: linear-gradient(135deg, #e8f4ff 0%, #c2deff 100%); }
+  .alt-visual.v3 { background: linear-gradient(135deg, #f3eeff 0%, #ddd4ff 100%); }
+  .visual-pill {
+    position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+    background: white; border-radius: 99px; padding: .4rem 1rem;
+    font-size: .78rem; font-weight: 600; color: var(--navy);
+    white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  }
+
+  /* ADVANTAGES */
+  .advantages { padding: 6rem 5vw; background: var(--navy); }
+  .advantages .section-label { color: var(--teal); }
+  .advantages .section-title { color: var(--white); }
+  .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .adv-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(0,199,168,.12);
+    border-radius: 18px; padding: 2rem;
+  }
+  .adv-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--teal); margin-bottom: 1rem; }
+  .adv-card h3 { font-weight: 600; font-size: 1rem; color: var(--white); margin-bottom: .5rem; }
+  .adv-card p { font-size: .88rem; color: rgba(255,255,255,.5); line-height: 1.65; }
+
+  /* DEVICES */
+  .devices { padding: 6rem 5vw; background: var(--cream); text-align: center; }
+  .devices-list { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; }
+  .device-chip {
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 99px; padding: .6rem 1.25rem;
+    font-size: .88rem; font-weight: 500; color: var(--navy);
+    transition: border-color .2s;
+  }
+  .device-chip:hover { border-color: var(--teal); }
+  .device-chip svg { color: var(--teal); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--teal);
+    padding: 5rem 5vw;
+    text-align: center;
+  }
+  .cta-banner h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--navy); margin-bottom: 1rem; }
+  .cta-banner p { color: rgba(11,26,46,.65); font-size: 1.05rem; margin-bottom: 2.25rem; }
+  .btn-dark { background: var(--navy); color: var(--white); padding: .9rem 2.25rem; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; display: inline-block; transition: background .2s; }
+  .btn-dark:hover { background: #1a3a60; }
+  .cta-note { font-size: .82rem; color: rgba(11,26,46,.5); margin-top: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.45);
+    padding: 3rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: .85rem;
+  }
+  footer .logo { color: var(--white); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--teal); }
+
+  @media (max-width: 700px) {
+    .alt-row, .alt-row.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2.5rem; }
+    nav .nav-links { display: none; }
+    .stats-row { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" stroke="#00C7A8" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M9 6V12M6.5 7.5L9 6L11.5 7.5" stroke="#00C7A8" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    NordShield
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Features</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Download</a></li>
+    <li><a href="#">Support</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get Protected →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span></span> #1 Rated VPN — 10 Million+ Users
+  </div>
+  <h1>Your internet,<br /><em>completely private.</em></h1>
+  <p>Military-grade encryption, one tap away. Browse, stream, and work without anyone watching over your shoulder.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-primary">
+      Start for Free →
+    </a>
+    <a href="#" class="btn-secondary">See how it works</a>
+  </div>
+  <div class="hero-trust">
+    <span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="2,7 5.5,10.5 12,4"/></svg>
+      30-day money-back guarantee
+    </span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="2,7 5.5,10.5 12,4"/></svg>
+      No-logs policy, verified
+    </span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="2,7 5.5,10.5 12,4"/></svg>
+      Works on all devices
+    </span>
+  </div>
+</section>
+
+<!-- GLOBE / STATS -->
+<div class="globe-wrap">
+  <div class="globe-card">
+    <h2>Ultra-fast servers around the globe</h2>
+    <p>Connect to any of our servers in milliseconds. No throttling, no caps, no compromise.</p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">5,400+</div><div class="stat-label">Servers</div></div>
+      <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Countries</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Bandwidth</div></div>
+      <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Devices</div></div>
+    </div>
+    <!-- dotted world map SVG -->
+    <svg class="globe-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="dot" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+          <circle cx="5" cy="5" r="1.2" fill="rgba(0,199,168,0.25)"/>
+        </pattern>
+      </defs>
+      <!-- Rough continent blobs using ellipses as a lightweight stand-in -->
+      <!-- North America -->
+      <ellipse cx="160" cy="140" rx="80" ry="70" fill="url(#dot)"/>
+      <!-- South America -->
+      <ellipse cx="200" cy="240" rx="45" ry="55" fill="url(#dot)"/>
+      <!-- Europe -->
+      <ellipse cx="320" cy="115" rx="40" ry="38" fill="url(#dot)"/>
+      <!-- Africa -->
+      <ellipse cx="330" cy="205" rx="45" ry="60" fill="url(#dot)"/>
+      <!-- Asia -->
+      <ellipse cx="470" cy="125" rx="100" ry="65" fill="url(#dot)"/>
+      <!-- Australia -->
+      <ellipse cx="540" cy="235" rx="42" ry="32" fill="url(#dot)"/>
+      <!-- Server dots (highlighted) -->
+      <circle cx="150" cy="130" r="4" fill="#00C7A8" opacity=".9"/>
+      <circle cx="195" cy="108" r="3" fill="#00C7A8" opacity=".7"/>
+      <circle cx="318" cy="108" r="4" fill="#00C7A8" opacity=".9"/>
+      <circle cx="350" cy="120" r="3" fill="#00C7A8" opacity=".7"/>
+      <circle cx="440" cy="115" r="4" fill="#00C7A8" opacity=".9"/>
+      <circle cx="500" cy="130" r="3" fill="#00C7A8" opacity=".7"/>
+      <circle cx="545" cy="235" r="3.5" fill="#00C7A8" opacity=".8"/>
+      <circle cx="200" cy="245" r="3" fill="#00C7A8" opacity=".7"/>
+      <!-- Connecting lines -->
+      <line x1="150" y1="130" x2="318" y2="108" stroke="rgba(0,199,168,.2)" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="318" y1="108" x2="440" y2="115" stroke="rgba(0,199,168,.2)" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="440" y1="115" x2="545" y2="235" stroke="rgba(0,199,168,.15)" stroke-width="1" stroke-dasharray="4 4"/>
+    </svg>
+    <a href="#" style="display:inline-block;margin-top:1.25rem;font-size:.85rem;color:rgba(0,199,168,.8);text-decoration:none;">See all server locations →</a>
+  </div>
+</div>
+
+<!-- FEATURES GRID -->
+<section class="features">
+  <div class="section-label">Why NordShield</div>
+  <h2 class="section-title">Everything you need,<br/>nothing you don't</h2>
+  <p class="section-sub">Built from the ground up for speed, privacy, and simplicity. No confusing settings, no compromises.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon teal">🛡️</div>
+      <h3>AES-256 Encryption</h3>
+      <p>The same standard used by governments and militaries worldwide keeps every byte of your data unreadable to anyone else.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon navy">⚡</div>
+      <h3>Lightning-fast speeds</h3>
+      <p>Our next-gen NordLynx protocol delivers blazing speeds with virtually no latency penalty — stream 4K without buffering.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon teal">🌍</div>
+      <h3>Access anything, anywhere</h3>
+      <p>Bypass geo-restrictions and censorship. Watch global content libraries, access blocked services, stay open wherever you are.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon navy">🔒</div>
+      <h3>Strict no-logs policy</h3>
+      <p>We never track, collect, or share your data. Independently audited by third-party security firms — not just a promise, a proof.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon teal">🧱</div>
+      <h3>Kill switch protection</h3>
+      <p>If the VPN drops, your internet cuts off instantly. Your real IP never leaks, even during unexpected disconnects.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon navy">📱</div>
+      <h3>One account, 6 devices</h3>
+      <p>Cover your phone, laptop, tablet, router, and more simultaneously. Full protection across your entire digital life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALTERNATING SECTIONS -->
+<section class="alt-section">
+  <div class="alt-row">
+    <div class="alt-text">
+      <span class="section-label">Secure access</span>
+      <h2>Connect from anywhere to anywhere</h2>
+      <p>Whether you're at a coffee shop, airport, or a hotel in a country with heavy internet restrictions — our network of 5,400+ high-speed servers across 60+ countries puts you in control.</p>
+      <a href="#">Get NordShield →</a>
+    </div>
+    <div class="alt-visual v1">
+      🌐
+      <div class="visual-pill">🔒 Encrypted connection active</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-section">
+  <div class="alt-row reverse">
+    <div class="alt-text">
+      <span class="section-label">One-click protection</span>
+      <h2>Going online shouldn't mean being exposed</h2>
+      <p>Tap once and every app, browser, and service on your device routes through our encrypted tunnel. Shopping, banking, streaming — all kept private, automatically.</p>
+      <a href="#">See how it works →</a>
+    </div>
+    <div class="alt-visual v2">
+      🛡️
+      <div class="visual-pill">✓ Your IP is hidden</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-section">
+  <div class="alt-row">
+    <div class="alt-text">
+      <span class="section-label">Every device</span>
+      <h2>Use NordShield on every screen you own</h2>
+      <p>Phone, tablet, laptop, desktop, router — one subscription covers up to 6 devices simultaneously. No matter where or what you're using, you're protected.</p>
+      <a href="#">See all apps →</a>
+    </div>
+    <div class="alt-visual v3">
+      💻
+      <div class="visual-pill">6 devices, 1 plan</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages">
+  <div class="section-label">Our advantage</div>
+  <h2 class="section-title" style="color:white;">The numbers behind<br/>the network</h2>
+  <div class="adv-grid">
+    <div class="adv-card">
+      <div class="adv-num">5,400+</div>
+      <h3>Servers worldwide</h3>
+      <p>Always find a fast, nearby server no matter where your journey takes you.</p>
+    </div>
+    <div class="adv-card">
+      <div class="adv-num">0 logs</div>
+      <h3>Zero data stored</h3>
+      <p>Your browsing history is your business. We have no record of what you do online.</p>
+    </div>
+    <div class="adv-card">
+      <div class="adv-num">24/7</div>
+      <h3>Live support</h3>
+      <p>Real people on standby around the clock — never left struggling with a tech issue.</p>
+    </div>
+    <div class="adv-card">
+      <div class="adv-num">30 days</div>
+      <h3>Money-back guarantee</h3>
+      <p>Try NordShield risk-free. Not happy? Get a full refund, no questions asked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<section class="devices">
+  <div class="section-label" style="text-align:center;">Compatible everywhere</div>
+  <h2 class="section-title" style="text-align:center;">Available on all your platforms</h2>
+  <div class="devices-list">
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm0 14a6 6 0 110-12 6 6 0 010 12z"/></svg>
+      Windows
+    </div>
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.182 1C9.72 1 9 2 8 2s-1.72-1-3.182-1C2.68 1 1 3.5 1 6c0 3.5 3 9 4.5 9 .75 0 .75-.5 1.5-.5s.75.5 1.5.5C10 15 13 9 13 6c0-2.5-1.68-5-1.818-5z"/></svg>
+      macOS
+    </div>
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="3" width="14" height="10" rx="1"/></svg>
+      Android
+    </div>
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="1" width="8" height="14" rx="2"/></svg>
+      iOS
+    </div>
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7"/></svg>
+      Linux
+    </div>
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h12v12H2z"/></svg>
+      Routers
+    </div>
+    <div class="device-chip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1 3h14v10H1z" rx="1"/></svg>
+      Smart TVs
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Your privacy starts now.</h2>
+  <p>Join 10 million+ people who've taken control of their online life.</p>
+  <a href="#" class="btn-dark">Get NordShield — Risk Free →</a>
+  <p class="cta-note">30-day money-back guarantee · Cancel anytime · No credit card required to try</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="text-decoration:none;">
+    <div class="logo-icon">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" stroke="#00C7A8" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    NordShield
+  </a>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#">Security</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+  </div>
+  <span>© 2025 NordShield · All rights reserved</span>
+</footer>
+
+</body>
+</html>
